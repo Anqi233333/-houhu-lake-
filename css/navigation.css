@@ -1,0 +1,22 @@
+/* Shared fixed navigation. Keep the header outside clipping/stacking containers. */
+body { padding-top: 84px; }
+body > header,
+body > .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.events-page > .site-header {
+    background: rgba(0, 0, 0, .94);
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, .15);
+}
+html { scroll-padding-top: 94px; }
+@media (max-width: 600px) {
+    body { padding-top: 84px; }
+}
