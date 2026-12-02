@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.wrangler/
+.pages-dist/
+.env
+.env.*
+!.env.example
+*.log
+*.code-workspace

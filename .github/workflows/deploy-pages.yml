@@ -1,0 +1,36 @@
+name: Deploy Houhu Lake to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: houhu-lake-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check configuration and prepare website
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CF_TOKEN" || { echo "Add CLOUDFLARE_API_TOKEN in repository Settings > Secrets and variables > Actions."; exit 1; }
+          test -f index.html
+          test -f css/style.css
+          test -f js/scenery.js
+          mkdir -p .pages-dist
+          cp index.html .pages-dist/
+          cp -R css images js .pages-dist/
+      - name: Publish to existing Pages project
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: de14a9c9e98710f50fff5921641ab91c
+          command: pages deploy .pages-dist --project-name=houhu-lake --branch=main
