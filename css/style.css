@@ -56,7 +56,7 @@
         .hero-fullscreen {
             width: 100%;
             height: 120vh;
-            background-image: url(../images/首页背景.png);
+            background-image: url(../images/首页背景.webp);
             background-size: cover;
             background-position: center;
             display: flex;
