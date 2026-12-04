@@ -5,15 +5,9 @@
 }
 .hero-fullscreen h1 { animation: home-arrive 850ms cubic-bezier(.22,1,.36,1) both; }
 .hero-fullscreen p { animation: home-arrive 750ms 120ms cubic-bezier(.22,1,.36,1) both; }
-.home-motion-enabled [data-home-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 700ms ease, transform 700ms cubic-bezier(.22,1,.36,1);
-    transition-delay: var(--reveal-delay, 0ms);
-}
-.home-motion-enabled [data-home-reveal].is-revealed { opacity: 1; transform: none; }
+
 body > header { transition: box-shadow 300ms ease; }
-body > header.is-scrolled { box-shadow: 0 5px 22px rgba(0,0,0,.065); }
+body > header { box-shadow: 0 5px 22px rgba(0,0,0,.065); }
 .about-btn { transition: transform 300ms ease, box-shadow 300ms ease; }
 .nav-pill a { min-height: 24px; }
 @media (hover:hover) and (pointer:fine) {
@@ -26,6 +20,5 @@ body > header.is-scrolled { box-shadow: 0 5px 22px rgba(0,0,0,.065); }
 }
 @media (prefers-reduced-motion:reduce) {
     .hero-fullscreen h1,.hero-fullscreen p { animation: none; }
-    .home-motion-enabled [data-home-reveal] { opacity: 1; transform: none; transition: none; }
     body > header,.about-btn,.review-card { transition: none; }
 }
